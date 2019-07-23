@@ -20,9 +20,9 @@ That is the starting point of datec.
 
 You can use the command line to answer all these questions, printing the resulting datetime in YYYY-mm-ddTHH:MM:SS.ffffff format:
 
-* @datec +1x18:0:0.0@ computes the next (+1x means forward one occurence) 6pm (specify it completely, unspecified fields are left unchanged from the current datetime).
-* @datec -2day +1wed@ finds two days before (-2day) the current datetime, and forward to the next Wednesday (+1wed).
-* @datec -1x--31@ gives you the last occurrence of day 31 of any month.
+* `datec +1x18:0:0.0` computes the next (+1x means forward one occurence) 6pm (specify it completely, unspecified fields are left unchanged from the current datetime).
+* `datec -2day +1wed` finds two days before (-2day) the current datetime, and forward to the next Wednesday (+1wed).
+* `datec -1x--31` gives you the last occurrence of day 31 of any month.
 
 The commands are chosen to be readable with a tiny amount of learning, so the format can easily be described.  A command is one of:
 
