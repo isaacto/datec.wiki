@@ -8,7 +8,12 @@ The package grows out of the frustration that I cannot easily specify something 
 * The next Wednesday from 2 days ago.
 * The last occurrence of the 31st of any month.
 
-You might recall that the "date" Linux command does something similar.  Unluckily, the command never stops letting me down.  For the first problem, you are supposed to manually check whether the current time is before 6pm, and either write "date -d 6pm" or "date -d '6pm tomorrow'" depending on the answer (never mind the resulting race condition in many usages).  For the second problem the manual says it is possible, but doing what implied by the manual doesn't work.  You end up finding the weekday today, and manually compute the mod 7 difference between that and 3, checking that it is at most 5, subtract 7 if not, and finally add it to the date today.  The third problem... I don't know of any answer except a manual shell loop.
+You might recall that the "date" Linux command does something similar.  Unluckily, the command never stops letting me down.  For the first problem, you are supposed to manually check whether the current time is before 6pm, and either write "date -d 6pm" or "date -d '6pm tomorrow'" depending on the answer (never mind the resulting race condition in many usages).  For the second problem the manual looks as if it is possible:
+
+> The explicit mention of a day of the week will forward the date (only if
+> necessary) to reach that day of the week in the future.
+
+But doing what implied by the manual doesn't work: if you write "date -d '+2 day Monday'" you end up adding two days from the coming Monday, and reversing the order "date -d 'Monday +2 day'" produces the same result!  You end up finding the weekday today, and manually compute the mod 7 difference between that and 3, checking that it is at most 5, subtract 7 if not, and finally add it to the date today.  The third problem... I don't know of any answer except a manual shell loop.
 
 Any time you find that you can specify something exactly and easily in words, but not in your favorite programming language, there is a problem.
 
