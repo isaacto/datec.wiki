@@ -8,13 +8,21 @@ The package grows out of the frustration that I cannot easily specify something 
 * The next Wednesday from 2 days ago.
 * The last occurrence of the 31st of any month.
 
-You might recall that the "date" Linux command does something similar.  Unluckily, the command never stops letting me down.  For the first problem, you are supposed to manually check whether the current time is before 6pm, and either write "date -d 6pm" or "date -d '6pm tomorrow'" depending on the answer.  For the second problem the manual says it is possible, but doing what implied by the manual doesn't work.  You end up finding the weekday today, and manually compute the mod 7 difference between that and 3, checking that it is at most 5, subtract 7 if not, and finally add it to the date today.  The third problem... I don't know of any answer except a manual shell loop.
+You might recall that the "date" Linux command does something similar.  Unluckily, the command never stops letting me down.  For the first problem, you are supposed to manually check whether the current time is before 6pm, and either write "date -d 6pm" or "date -d '6pm tomorrow'" depending on the answer (never mind the resulting race condition in many usages).  For the second problem the manual says it is possible, but doing what implied by the manual doesn't work.  You end up finding the weekday today, and manually compute the mod 7 difference between that and 3, checking that it is at most 5, subtract 7 if not, and finally add it to the date today.  The third problem... I don't know of any answer except a manual shell loop.
 
 Any time you find that you can specify something exactly and easily in words, but not in your favorite programming language, there is a problem.
 
 But my favorite programming language is not shell scripts!  So I look at Python, my favorite programming language.  It does have some tools in the form of the dateutil package... except that none of the above is directly supported!
 
 That is the starting point of datec.
+
+At the beginning, I tried writing a package to mimic the functionality of the "date" command.  But soon I notice that I'm barking on the wrong tree.  Who really need a zillion methods to specify the same date?!  The problem is that I cannot reliably compute a date by following simple description.  If you really need a flexible way you can always use the "date" command directly:
+
+    datec $(date +%FT%T.%N -d yesterday) +2wed
+
+Of course you can use the same method to print the date only or in any other format:
+
+    date +%F -d $(datec -1day +2wed)
 
 ## Command line
 
