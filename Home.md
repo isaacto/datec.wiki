@@ -61,6 +61,21 @@ Or you can use the parse function to parse any string, like:
 
 * datetime.datetime.now() + datec.parse("1x18:0:0.0")
 
+## Efficiency
+
+In many cases the system simply forward the command to dateutil.relativedelta, which is quite fast.
+partial date shifting is a little tricky, though.
+If the specified parts of datetime are all hours or finer, then I just add periods just larger than largest part.
+For shifting days and months, I simply does the same use a loop,
+and attempt to set the parts specified (skipping to the next if that is invalid).
+For example, if I want to skip two repetitions of --31 from 2019-06-30,
+I try to set to day 31, found that it is invalid (2019-06-31).
+Then the library skip one month ahead and repeat, this time finding 2019-07-31 is a valid date.
+Because I want two repetitions,
+the same procedure of skipping one month and then setting the date parts is done once more,
+producing 2019-08-31.
+Luckily, because the units are large enough, the efficiency is quite okay.
+
 ## Caveats
 
 This is a simple program...
